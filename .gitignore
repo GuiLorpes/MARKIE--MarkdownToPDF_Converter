@@ -3,3 +3,7 @@ roteiro.md
 testes/
 praticaPOO/
 projeto.md
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/

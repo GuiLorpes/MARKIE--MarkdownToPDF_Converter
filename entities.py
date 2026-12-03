@@ -1,12 +1,11 @@
 from config import STYLES, SLIDES_STYLES, DARK_STYLE, TOC_STYLE, Path
-from render import render_with_toc, render_slides
+from render import render_with_toc, render_slides, render_math
 from exceptions import StyleError
 
 from markdown_it import MarkdownIt
 
 
 # Rendering Classes
-
 class Render:
     def __init__(self, md: MarkdownIt, content: str, lang: str):
         self.md, self.content, self.lang = md, content, lang
@@ -24,7 +23,6 @@ class RenderSlides(Render):
 
 
 # CSS List Classes
-
 class ListCSS:
     ''' Base class to get the CSS styles '''
     styles: dict[str, Path] = STYLES

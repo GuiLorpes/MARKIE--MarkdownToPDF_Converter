@@ -141,3 +141,20 @@ hr {
   border-top: 1px solid var(--cor-borda);
   margin: 1.5em 0;
 }
+
+/* --- Matemática --- */
+.math.inline .math-svg {
+  height: 1.2em;
+  width: auto;
+  vertical-align: -0.25em;
+}
+
+.math.block {
+  text-align: center;
+  margin: 1em 0;
+}
+
+.math.block .math-svg {
+  max-width: 100%;
+  height: auto;
+}

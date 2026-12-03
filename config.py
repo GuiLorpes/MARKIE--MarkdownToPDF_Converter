@@ -1,6 +1,6 @@
 from pathlib import Path
 
-
+# Languages and "Contents" translated for that language
 LANGS: dict[str, str] = {"pt-BR":"Conteúdos" , "en-US":"Contents", 
                          "fr" : "Contenus", "es" : "Contenidos"}
 

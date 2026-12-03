@@ -1,22 +1,28 @@
+# Imports
 import argparse
 import sys
-from pathlib import Path
 
-from exceptions import *
+from exceptions import MdToPdfExceptions, StyleError, InputNotFoundError, \
+                        EmptyFileError, NoFileError, NotMarkdownError, \
+                        OptionConflictError
 
 from markdown_it import MarkdownIt
+from mdit_py_plugins import dollarmath
 from weasyprint import HTML, CSS             # type: ignore
+
+from render import render_math
 
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from pygments.util import ClassNotFound
 
-from config import LANGS, STYLES, SLIDES_STYLES
+from config import LANGS, STYLES, Path
 from entities import Render, RenderSlides, RenderWithTOC, \
                         ListCSS, SlidesCSS, TocCSS
 
 
+# Mode Selection
 MODES: dict[str, tuple[type[Render], type[ListCSS]]] = {
     "normal" : (Render, ListCSS),
     "slides" : (RenderSlides, SlidesCSS),
@@ -31,6 +37,7 @@ def get_mode(slides:bool, toc: bool) -> str:
     return "normal"
 
 
+# Creating the markdown & highlighting code
 def make_markdown(dark: bool) -> MarkdownIt:
     formatter = HtmlFormatter(
         nowrap=True,                 
@@ -45,9 +52,12 @@ def make_markdown(dark: bool) -> MarkdownIt:
             return ""                # unknown/missing language: no contrast
         return highlight(code, lexer, formatter)
 
-    return MarkdownIt("commonmark", {"highlight": highlight_code}).enable("table")
+    md = MarkdownIt("commonmark", {"highlight": highlight_code}).enable("table")
+    dollarmath.dollarmath_plugin(md, renderer=render_math(dark))
+    return md
 
 
+# Loading the CSS given
 def load_CSS(path: Path) -> CSS:
     ''' Retrieves the CSS file from `path`, if the file doesn't exists raiszes an error '''
     if not path.is_file():
@@ -55,7 +65,7 @@ def load_CSS(path: Path) -> CSS:
 
     return CSS(filename=str(path))
 
-
+# Main function
 def converter(file: str, 
               lang: str,
               slides: bool,
@@ -106,6 +116,7 @@ def converter(file: str,
     try:
         with open(file, 'r', encoding="utf-8") as f:
             content = f.read()
+            print(content + '\n')
     except FileNotFoundError as e:
         raise InputNotFoundError(f"FILE was not found: {file}") from e
 
@@ -117,6 +128,7 @@ def converter(file: str,
     render_class, css_class = MODES[get_mode(slides, toc)]
 
     body = render_class(md, content, lang).rendering()
+
     css = [load_CSS(c) for c in css_class(dark, extras).get_styles(style)]
     
     out = target or str(Path(file).with_suffix(".pdf"))
