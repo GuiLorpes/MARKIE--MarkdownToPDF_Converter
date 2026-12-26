@@ -46,3 +46,7 @@ class StyleError(MdToPdfExceptions):
 class OptionConflictError(MdToPdfExceptions):
     '''Raised when two options can't be used together'''
     default_message = "These options can't be used together"
+
+class LatexCompilationError(MdToPdfExceptions):
+    ''' Raised when a LaTeX formula doesn't compile correctly into SVG '''
+    default_message = "Failed to compile the LaTeX formula"

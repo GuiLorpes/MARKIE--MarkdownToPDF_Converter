@@ -53,6 +53,12 @@ def make_markdown(dark: bool) -> MarkdownIt:
         return highlight(code, lexer, formatter)
 
     md = MarkdownIt("commonmark", {"highlight": highlight_code}).enable("table")
+
+    # TODO 3.3: regra "core" que percorre os tokens e anota no meta de cada
+    #           fórmula o contexto (texto, título, citação, cabeçalho de tabela)
+    # TODO 3.4: trocar o renderer do plugin por regras próprias (add_render_rule)
+    #           para math_inline e math_block, que recebem o token e o meta;
+    #           elas passam a criar o span/div que o plugin criava
     dollarmath.dollarmath_plugin(md, renderer=render_math(dark))
     return md
 
@@ -64,6 +70,7 @@ def load_CSS(path: Path) -> CSS:
         raise StyleError(f"Style file not found: {path}")
 
     return CSS(filename=str(path))
+
 
 # Main function
 def converter(file: str, 
@@ -116,7 +123,6 @@ def converter(file: str,
     try:
         with open(file, 'r', encoding="utf-8") as f:
             content = f.read()
-            print(content + '\n')
     except FileNotFoundError as e:
         raise InputNotFoundError(f"FILE was not found: {file}") from e
 
@@ -127,6 +133,8 @@ def converter(file: str,
 
     render_class, css_class = MODES[get_mode(slides, toc)]
 
+    # TODO 2.1: aqui, antes do rendering(), usar md.parse para juntar as fórmulas
+    #           (as inline ficam em token.children) e compilar em lote
     body = render_class(md, content, lang).rendering()
 
     css = [load_CSS(c) for c in css_class(dark, extras).get_styles(style)]

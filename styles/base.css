@@ -144,9 +144,7 @@ hr {
 
 /* --- Matemática --- */
 .math.inline .math-svg {
-  height: 1.2em;
   width: auto;
-  vertical-align: -0.25em;
 }
 
 .math.block {
