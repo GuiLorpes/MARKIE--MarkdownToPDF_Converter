@@ -137,7 +137,14 @@ def converter(file: str,
     #           (as inline ficam em token.children) e compilar em lote
 
     tokens = md.parse(content)
-    print(tokens)
+    formulae = []
+
+    for i, tok in enumerate(tokens):
+        if tok != 'math_inline' or tok != 'math_block':
+            continue
+        formulae.append(tok)
+
+    print(formulae)
 
     body = render_class(md, content, lang).rendering()
 

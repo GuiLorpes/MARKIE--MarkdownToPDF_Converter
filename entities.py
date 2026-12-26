@@ -8,7 +8,10 @@ from markdown_it import MarkdownIt
 # Rendering Classes
 class Render:
     def __init__(self, md: MarkdownIt, content: str, lang: str):
-        self.md, self.content, self.lang = md, content, lang
+        self.md = md
+        self.content = content
+        self.lang = lang
+        self.tokens = [].append
     def rendering(self) -> str:
         return self.md.render(self.content)
 
