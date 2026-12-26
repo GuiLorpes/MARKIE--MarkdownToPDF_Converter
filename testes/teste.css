@@ -1,0 +1,10 @@
+/* meu.css */
+:root {
+  --cor-destaque: #c0392b;      /* troca o azul por vermelho */
+}
+body {
+  font-family: "Palatino Linotype", "Georgia", serif;
+}
+h1 {
+  text-transform: uppercase;
+}
