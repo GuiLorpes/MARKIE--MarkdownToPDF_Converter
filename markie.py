@@ -135,6 +135,10 @@ def converter(file: str,
 
     # TODO 2.1: aqui, antes do rendering(), usar md.parse para juntar as fórmulas
     #           (as inline ficam em token.children) e compilar em lote
+
+    tokens = md.parse(content)
+    print(tokens)
+
     body = render_class(md, content, lang).rendering()
 
     css = [load_CSS(c) for c in css_class(dark, extras).get_styles(style)]
